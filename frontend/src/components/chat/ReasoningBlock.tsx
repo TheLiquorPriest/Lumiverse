@@ -173,13 +173,15 @@ export default function ReasoningBlock({ reasoning, reasoningDuration, reasoning
               </div>
             </div>
           )}
-          {renderMode === 'markdown' ? (
+          {/* A collapsed block draws no body: long reasoning streamed into a hidden plain-text body
+              was laid out again at every token. The open one lays out from the deferred value. */}
+          {!isOpen ? null : renderMode === 'markdown' ? (
             <div
               className={styles.body}
               dangerouslySetInnerHTML={{ __html: html }}
             />
           ) : (
-            <pre className={clsx(styles.body, styles.bodyPlainText)}>{reasoning}</pre>
+            <pre className={clsx(styles.body, styles.bodyPlainText)}>{deferredReasoning}</pre>
           )}
         </div>
       </div>
