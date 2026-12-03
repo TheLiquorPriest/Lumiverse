@@ -173,8 +173,8 @@ export default function ReasoningBlock({ reasoning, reasoningDuration, reasoning
               </div>
             </div>
           )}
-          {/* A collapsed block draws no body: long reasoning streamed into a hidden plain-text body
-              was laid out again at every token. The open one lays out from the deferred value. */}
+          {/* A collapsed block draws no body, so long streamed reasoning isn't laid out
+              while hidden. The open one lays out from the deferred value. */}
           {!isOpen ? null : renderMode === 'markdown' ? (
             <div
               className={styles.body}
